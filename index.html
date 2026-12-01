@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Machine Learning Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Divy Desai</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section (Home) -->
+    <header id="home" class="hero">
+        <h1>Hello, I'm Divy Desai</h1>
+        <p>I'm a student passionate about technology, programming, Artificial Intelligence, and Machine Learning. I'm interested in learning new technologies and building useful digital solutions.</p>
+        <a href="#about" class="btn">Learn More</a>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <p>Hi! I'm Divy Desai, a student interested in technology and software development. I enjoy exploring programming, Artificial Intelligence, and Machine Learning.</p>
+        <p>I am continuously learning new skills and working on projects to improve my knowledge.</p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container alt-bg">
+        <h2>What I Offer</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <p>Creating simple and responsive websites using HTML, CSS, and modern web technologies.</p>
+            </div>
+            <div class="service-card">
+                <h3>Artificial Intelligence</h3>
+                <p>Exploring Artificial Intelligence and learning how intelligent applications can solve real-world problems.</p>
+            </div>
+            <div class="service-card">
+                <h3>Machine Learning</h3>
+                <p>Learning machine learning fundamentals, understanding data, and exploring predictive models.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <h2>Get In Touch</h2>
+        <p>Email: divyd162@gmail.com</p>
+        <p>Phone: +91 8369889291</p>
+        <p>Interested in connecting or discussing technology and projects? Feel free to contact me.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Divy Desai. Built for ApnoAI Internship Task 1.</p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            body.classList.toggle('dark-mode', isDark);
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+
+        function getSavedTheme() {
+            try {
+                return localStorage.getItem('theme');
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function saveTheme(theme) {
+            try {
+                localStorage.setItem('theme', theme);
+            } catch (error) {
+                // Ignore storage errors (e.g., private browsing or disabled storage)
+            }
+        }
+
+        const savedTheme = getSavedTheme();
+        applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+        themeToggle.addEventListener('click', function () {
+            const nextTheme = body.classList.contains('dark-mode') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            saveTheme(nextTheme);
+        });
+    </script>
+</body>
+</html>
